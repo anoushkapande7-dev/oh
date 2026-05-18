@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youth Science Research Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --ink:    #07182e;
+  --navy:   #0c2340;
+  --teal:   #00b8a9;
+  --teal2:  #00d4c3;
+  --offwhite: #f2efe8;
+  --paper:  #e8e3d8;
+  --muted:  #5a6a7a;
+  --rule:   #c8c0b0;
+  --white:  #ffffff;
+}
+
+body{
+  font-family:'Newsreader',serif;
+  background:var(--offwhite);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  background:var(--ink);
+  color:rgba(255,255,255,0.5);
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.5rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar a{color:var(--teal);text-decoration:none;}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--offwhite);
+  border-bottom:2px solid var(--ink);
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 3rem;
+  height:72px;
+}
+
+.nav-left{display:flex;gap:0.25rem;list-style:none;}
+.nav-right{display:flex;gap:0.25rem;list-style:none;justify-content:flex-end;align-items:center;}
+
+.nav-center{
+  text-align:center;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.05rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  line-height:1.2;
+}
+.nav-center small{
+  display:block;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;
+  font-weight:400;
+  color:var(--teal);
+  letter-spacing:0.15em;
+}
+
+nav a{
+  color:var(--ink);
+  text-decoration:none;
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:0.4rem 0.7rem;
+  transition:color 0.15s;
+}
+nav a:hover{color:var(--teal);}
+
+.nav-submit{
+  background:var(--ink);
+  color:var(--teal) !important;
+  padding:0.5rem 1.1rem !important;
+  border-radius:2px;
+}
+.nav-submit:hover{background:var(--navy) !important;color:var(--teal2) !important;}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:calc(100vh - 104px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:2px solid var(--ink);
+}
+
+.hero-left{
+  padding:5rem 3.5rem 4rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-right:2px solid var(--ink);
+}
+
+.hero-vol{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:3rem;
+}
+.hero-vol span{color:var(--teal);}
+
+.hero-headline{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:800;
+  line-height:0.95;
+  letter-spacing:-0.03em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin-bottom:2.5rem;
+}
+.hero-headline .line-teal{
+  color:var(--teal);
+  font-style:italic;
+  font-family:'Newsreader',serif;
+  font-weight:300;
+  font-size:0.85em;
+  letter-spacing:0.01em;
+  text-transform:none;
+}
+
+.hero-dek{
+  font-size:1.1rem;
+  line-height:1.75;
+  font-weight:300;
+  color:var(--muted);
+  font-style:italic;
+  max-width:440px;
+  margin-bottom:3rem;
+}
+
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+
+.btn-ink{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--teal);
+  font-family:'Space Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:0.85rem 1.75rem;
+  text-decoration:none;
+  transition:background 0.2s;
+}
+.btn-ink:hover{background:var(--navy);}
+
+.btn-ghost-ink{
+  display:inline-block;
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+  font-family:'Space Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:0.85rem 1.75rem;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-ghost-ink:hover{background:var(--ink);color:var(--teal);}
+
+.hero-stats{
+  display:flex;
+  gap:0;
+  border-top:1.5px solid var(--ink);
+  margin-top:3rem;
+}
+.hero-stat{
+  flex:1;
+  padding:1.25rem 0;
+  border-right:1.5px solid var(--rule);
+}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-n{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-0.04em;
+  line-height:1;
+}
+.hero-stat-n span{color:var(--teal);}
+.hero-stat-l{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:0.3rem;
+}
+
+/* hero right */
+.hero-right{
+  background:var(--ink);
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  overflow:hidden;
+}
+
+.hero-right-top{
+  padding:3rem 3rem 2rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.latest-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:2rem;
+}
+
+.featured-paper{}
+.fp-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.fp-tag::before{content:'';display:block;width:24px;height:1px;background:var(--teal);}
+
+.fp-title{
+  font-family:'Newsreader',serif;
+  font-size:1.6rem;
+  font-weight:400;
+  font-style:italic;
+  color:var(--white);
+  line-height:1.35;
+  margin-bottom:1rem;
+}
+.fp-byline{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;
+  color:rgba(255,255,255,0.4);
+  letter-spacing:0.06em;
+}
+
+.paper-list{flex:1;display:flex;flex-direction:column;}
+.paper-row{
+  padding:1.5rem 3rem;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex;
+  gap:1.5rem;
+  align-items:flex-start;
+  transition:background 0.15s;
+  cursor:pointer;
+}
+.paper-row:hover{background:rgba(255,255,255,0.03);}
+
+.pr-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;
+  color:var(--teal);
+  min-width:18px;
+  margin-top:3px;
+  opacity:0.6;
+}
+.pr-field{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  margin-bottom:0.3rem;
+}
+.pr-title{
+  font-family:'Newsreader',serif;
+  font-size:0.92rem;
+  color:rgba(255,255,255,0.8);
+  line-height:1.4;
+  font-weight:300;
+}
+.pr-badge{
+  margin-left:auto;
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--teal);
+  border:1px solid rgba(0,184,169,0.3);
+  padding:0.2rem 0.5rem;
+  white-space:nowrap;
+  margin-top:2px;
+  flex-shrink:0;
+}
+
+/* ─── SECTION UTILITY ─── */
+.section-rule{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:3.5rem;
+}
+.sr-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--teal);
+}
+.sr-line{flex:1;height:1.5px;background:var(--ink);}
+.sr-title{
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+.big-heading{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1.05;
+  color:var(--ink);
+  text-transform:uppercase;
+}
+.big-heading em{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-weight:300;
+  text-transform:none;
+  letter-spacing:0;
+  color:var(--teal);
+}
+
+section{padding:5rem 3rem;}
+
+/* ─── HOW IT WORKS ─── */
+#about{background:var(--white);border-bottom:2px solid var(--ink);}
+
+.about-split{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:0;
+}
+
+.about-left{
+  padding-right:4rem;
+  border-right:1.5px solid var(--rule);
+}
+
+.steps-list{margin-top:3rem;}
+.step-item{
+  display:grid;
+  grid-template-columns:3rem 1fr;
+  gap:1.25rem;
+  padding:1.75rem 0;
+  border-bottom:1px solid var(--rule);
+  align-items:start;
+}
+.step-item:first-child{padding-top:0;}
+.step-item:last-child{border-bottom:none;}
+
+.si-num{
+  font-family:'Space Mono',monospace;
+  font-size:2rem;font-weight:700;
+  color:var(--paper);
+  line-height:1;
+  user-select:none;
+}
+.si-body h4{
+  font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:700;
+  letter-spacing:-0.01em;
+  color:var(--ink);margin-bottom:0.4rem;
+}
+.si-body p{
+  font-size:0.92rem;line-height:1.7;
+  color:var(--muted);font-weight:300;font-style:italic;
+}
+
+.about-right{padding-left:4rem;}
+
+.expert-block{
+  background:var(--ink);
+  padding:2.5rem;
+  margin-bottom:1.5rem;
+}
+.eb-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.5rem;
+}
+.eb-heading{
+  font-family:'Newsreader',serif;
+  font-size:1.5rem;font-style:italic;font-weight:300;
+  color:var(--white);line-height:1.4;
+  margin-bottom:1.25rem;
+}
+.eb-body{
+  font-size:0.88rem;line-height:1.75;
+  color:rgba(255,255,255,0.5);font-weight:300;
+  margin-bottom:1.5rem;
+}
+.field-list{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+}
+.field-pill{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:0.25rem 0.6rem;
+}
+
+.quote-block{
+  border-left:3px solid var(--teal);
+  padding:1.25rem 1.25rem 1.25rem 1.5rem;
+  background:var(--offwhite);
+}
+.quote-block blockquote{
+  font-family:'Newsreader',serif;
+  font-size:1rem;font-style:italic;font-weight:300;
+  color:var(--ink);line-height:1.7;margin-bottom:0.6rem;
+}
+.quote-block cite{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;color:var(--muted);letter-spacing:0.05em;
+  font-style:normal;
+}
+
+/* ─── EDITORIAL BOARD ─── */
+#editorial{background:var(--offwhite);border-bottom:2px solid var(--ink);}
+
+.board-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:end;margin-bottom:4rem;
+}
+.board-desc{
+  font-size:1rem;line-height:1.75;
+  color:var(--muted);font-style:italic;font-weight:300;
+  margin-top:1.25rem;
+}
+
+.board-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1.5px solid var(--ink);
+  border-left:1.5px solid var(--ink);
+}
+.board-card{
+  border-right:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  padding:1.75rem 1.25rem;
+  transition:background 0.15s;
+}
+.board-card:hover{background:var(--paper);}
+
+.bc-initials{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;
+  color:var(--teal);
+  letter-spacing:-0.04em;
+  line-height:1;
+  margin-bottom:1rem;
+}
+.bc-role{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.3rem;
+}
+.bc-name{
+  font-family:'Syne',sans-serif;
+  font-size:0.95rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.2rem;
+  letter-spacing:-0.01em;
+}
+.bc-grade{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;color:var(--muted);margin-bottom:0.6rem;
+}
+.bc-focus{
+  font-family:'Newsreader',serif;
+  font-size:0.85rem;font-style:italic;font-weight:300;
+  color:var(--muted);line-height:1.5;
+}
+
+.board-cta{
+  margin-top:0;
+  background:var(--ink);
+  border-top:none;
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+  border:1.5px solid var(--ink);
+  border-top:none;
+}
+.board-cta-text{
+  font-family:'Newsreader',serif;
+  font-size:1.15rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.7);
+}
+.board-cta-text strong{
+  font-style:normal;font-weight:400;color:var(--white);
+  font-family:'Syne',sans-serif;letter-spacing:-0.01em;
+}
+
+/* ─── JOURNAL ─── */
+#journal{background:var(--paper);border-bottom:2px solid var(--ink);}
+
+.journal-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3rem;flex-wrap:wrap;gap:1rem;
+}
+
+.journal-table{width:100%;}
+.jt-head{
+  display:grid;
+  grid-template-columns:2rem 1fr 7rem 7rem 6rem;
+  gap:1.5rem;
+  padding:0.6rem 0;
+  border-bottom:1.5px solid var(--ink);
+  margin-bottom:0;
+}
+.jt-head span{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);
+}
+.jt-row{
+  display:grid;
+  grid-template-columns:2rem 1fr 7rem 7rem 6rem;
+  gap:1.5rem;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--rule);
+  align-items:center;
+  transition:background 0.15s;
+  cursor:pointer;
+}
+.jt-row:hover{background:rgba(12,35,64,0.04);}
+
+.jt-idx{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;color:var(--teal);
+}
+.jt-title-cell{}
+.jt-title{
+  font-family:'Newsreader',serif;
+  font-size:1rem;font-weight:400;
+  color:var(--ink);line-height:1.4;
+  margin-bottom:0.25rem;
+}
+.jt-author{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;color:var(--muted);letter-spacing:0.04em;
+}
+.jt-field{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted);
+}
+.jt-grade{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;color:var(--muted);
+}
+.jt-status{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.05em;text-transform:uppercase;
+}
+.jts-verified{color:var(--teal);}
+.jts-review{color:var(--muted);}
+
+.view-all{
+  margin-top:2rem;text-align:right;
+}
+.link-arrow{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;
+  border-bottom:1.5px solid var(--ink);
+  padding-bottom:2px;transition:color 0.15s,border-color 0.15s;
+}
+.link-arrow:hover{color:var(--teal);border-color:var(--teal);}
+
+/* ─── GALLERY ─── */
+#gallery{background:var(--ink);border-bottom:2px solid rgba(255,255,255,0.1);}
+#gallery .sr-line{background:rgba(255,255,255,0.15);}
+#gallery .sr-title{color:rgba(255,255,255,0.3);}
+#gallery .sr-num{color:var(--teal);}
+#gallery .big-heading{color:var(--white);}
+#gallery .big-heading em{color:var(--teal);}
+
+.gallery-subhead{
+  font-family:'Newsreader',serif;
+  font-size:1rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.4);
+  max-width:520px;margin-bottom:3rem;
+  line-height:1.7;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:200px 200px;
+  gap:3px;
+}
+
+.gi{
+  position:relative;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.5rem;
+}
+.gi:nth-child(1){grid-column:span 5;grid-row:span 2;}
+.gi:nth-child(2){grid-column:span 4;}
+.gi:nth-child(3){grid-column:span 3;}
+.gi:nth-child(4){grid-column:span 3;}
+.gi:nth-child(5){grid-column:span 4;}
+
+.gi-bg{position:absolute;inset:0;}
+.gb1{background:linear-gradient(160deg,#052a20,#0a4535);}
+.gb2{background:linear-gradient(160deg,#091832,#122850);}
+.gb3{background:linear-gradient(160deg,#1a0d2e,#2c1248);}
+.gb4{background:linear-gradient(160deg,#0d2030,#163548);}
+.gb5{background:linear-gradient(160deg,#211008,#3d1e0c);}
+
+.gi-icon{font-size:2.5rem;opacity:0.2;position:relative;z-index:1;}
+.gi-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);position:relative;z-index:1;
+}
+
+.gi-overlay{
+  position:absolute;inset:0;z-index:2;
+  background:rgba(7,24,46,0.88);
+  padding:1.5rem;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  opacity:0;transition:opacity 0.2s;
+}
+.gi:hover .gi-overlay{opacity:1;}
+
+.gio-name{
+  font-family:'Syne',sans-serif;
+  font-size:0.88rem;font-weight:700;color:var(--white);
+  margin-bottom:0.2rem;letter-spacing:-0.01em;
+}
+.gio-desc{
+  font-family:'Newsreader',serif;
+  font-size:0.82rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.5);line-height:1.45;
+  margin-bottom:0.5rem;
+}
+.gio-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;color:rgba(255,255,255,0.3);
+  display:flex;gap:0.75rem;
+}
+
+.gallery-upload{
+  margin-top:2rem;
+  border:1.5px dashed rgba(255,255,255,0.15);
+  padding:1.5rem;text-align:center;
+  transition:border-color 0.2s;cursor:pointer;
+}
+.gallery-upload:hover{border-color:var(--teal);}
+.gallery-upload p{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);transition:color 0.2s;
+}
+.gallery-upload:hover p{color:var(--teal);}
+
+/* ─── SUBMIT ─── */
+#submit{background:var(--white);border-bottom:2px solid var(--ink);}
+
+.submit-grid{
+  display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start;
+}
+
+.guidelines-panel{position:sticky;top:72px;}
+.gp-title{
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--ink);
+  padding-bottom:1rem;
+  border-bottom:1.5px solid var(--ink);
+  margin-bottom:0;
+}
+.gl-item{
+  display:flex;gap:1rem;
+  padding:1rem 0;
+  border-bottom:1px solid var(--rule);
+  align-items:flex-start;
+}
+.gl-item:last-child{border-bottom:none;}
+.gl-n{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;color:var(--teal);min-width:16px;margin-top:3px;
+}
+.gl-t{
+  font-family:'Newsreader',serif;
+  font-size:0.9rem;font-weight:300;font-style:italic;
+  color:var(--muted);line-height:1.6;
+}
+
+.form-wrap{}
+.form-header{margin-bottom:2.5rem;}
+.form-title{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;
+  letter-spacing:-0.025em;
+  text-transform:uppercase;color:var(--ink);
+  margin-bottom:0.5rem;
+}
+.form-sub{
+  font-family:'Newsreader',serif;
+  font-size:0.95rem;font-style:italic;font-weight:300;
+  color:var(--muted);
+}
+
+.fg{margin-bottom:1.1rem;}
+.fg label{
+  display:block;
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink);margin-bottom:0.45rem;
+}
+.fg label .req{color:var(--teal);}
+
+input[type=text],input[type=email],select,textarea{
+  width:100%;
+  padding:0.75rem 1rem;
+  border:1.5px solid var(--rule);
+  background:var(--offwhite);
+  font-family:'Newsreader',serif;
+  font-size:0.95rem;font-weight:300;
+  color:var(--ink);outline:none;
+  transition:border-color 0.2s;
+  appearance:none;border-radius:0;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--ink);background:var(--white);
+}
+textarea{resize:vertical;min-height:110px;}
+
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.cb-group{display:flex;flex-direction:column;gap:0.6rem;}
+.cb-item{
+  display:flex;align-items:flex-start;gap:0.6rem;
+  font-family:'Newsreader',serif;
+  font-size:0.9rem;font-weight:300;font-style:italic;
+  color:var(--muted);cursor:pointer;line-height:1.5;
+}
+input[type=checkbox]{
+  width:14px;height:14px;accent-color:var(--teal);
+  flex-shrink:0;margin-top:4px;border-radius:0;
+}
+
+.btn-submit{
+  background:var(--ink);color:var(--teal);
+  border:none;padding:1rem 2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s;
+  width:100%;margin-top:0.75rem;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+}
+.btn-submit:hover{background:var(--navy);}
+
+/* ─── WORKSHOPS ─── */
+#workshops{background:var(--offwhite);border-bottom:2px solid var(--ink);}
+
+.ws-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:end;margin-bottom:4rem;
+}
+.ws-subdesc{
+  font-family:'Newsreader',serif;
+  font-size:1rem;font-style:italic;font-weight:300;
+  color:var(--muted);line-height:1.7;
+}
+
+.ws-featured-card{
+  background:var(--ink);
+  margin-bottom:1.5px;
+  display:grid;grid-template-columns:130px 1fr;
+}
+.wfc-date{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:2.5rem 2rem;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.wfc-month{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);}
+.wfc-day{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--white);line-height:1;letter-spacing:-0.04em;}
+.wfc-year{font-family:'Space Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.2);}
+.wfc-body{padding:2.5rem 3rem;}
+.wfc-flag{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.wfc-flag::before{content:'';display:block;width:20px;height:1px;background:var(--teal);}
+.wfc-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;
+  color:var(--white);margin-bottom:0.6rem;line-height:1.2;
+}
+.wfc-desc{
+  font-family:'Newsreader',serif;
+  font-size:0.92rem;font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.5);line-height:1.65;margin-bottom:1.25rem;
+}
+.wfc-meta{
+  display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;
+}
+.wfc-meta-i{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;color:rgba(255,255,255,0.3);
+  display:flex;align-items:center;gap:0.4rem;
+}
+.wfc-meta-i::before{content:'—';color:var(--teal);}
+
+.ws-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1.5px solid var(--ink);
+  border-left:1.5px solid var(--ink);
+}
+.ws-card{
+  border-right:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  display:flex;gap:0;
+  transition:background 0.15s;
+}
+.ws-card:hover{background:var(--paper);}
+
+.wsc-date{
+  padding:1.5rem 1.25rem;
+  border-right:1px solid var(--rule);
+  text-align:center;min-width:70px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.wsc-month{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);}
+.wsc-day{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-0.03em;}
+.wsc-year{font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--muted);}
+
+.wsc-body{padding:1.5rem;}
+.wsc-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:0.5rem;
+}
+.wsc-title{
+  font-family:'Syne',sans-serif;
+  font-size:0.9rem;font-weight:700;letter-spacing:-0.01em;
+  color:var(--ink);margin-bottom:0.4rem;line-height:1.3;
+}
+.wsc-desc{
+  font-family:'Newsreader',serif;
+  font-size:0.83rem;font-weight:300;font-style:italic;
+  color:var(--muted);line-height:1.6;margin-bottom:0.65rem;
+}
+.wsc-meta{
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;color:var(--muted);letter-spacing:0.04em;
+  margin-bottom:0.6rem;
+}
+.ws-reg{
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--ink);padding-bottom:1px;
+  transition:color 0.15s,border-color 0.15s;
+}
+.ws-reg:hover{color:var(--teal);border-color:var(--teal);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);
+  border-top:2px solid var(--teal);
+}
+
+.footer-masthead{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.fm-left{
+  padding:3rem;
+  border-right:1px solid rgba(255,255,255,0.07);
+}
+.fm-wordmark{
+  font-family:'Syne',sans-serif;
+  font-size:1.75rem;font-weight:800;
+  color:var(--white);letter-spacing:-0.03em;
+  text-transform:uppercase;line-height:1;
+  margin-bottom:0.5rem;
+}
+.fm-wordmark span{color:var(--teal);}
+.fm-tagline{
+  font-family:'Newsreader',serif;
+  font-size:0.95rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.35);margin-bottom:2rem;
+}
+.fm-right{
+  padding:3rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+}
+.fc-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1rem;
+}
+.fc-links{list-style:none;}
+.fc-links li{margin-bottom:0.5rem;}
+.fc-links a{
+  font-family:'Newsreader',serif;
+  font-size:0.88rem;font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.15s;
+}
+.fc-links a:hover{color:var(--white);}
+
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 3rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.08em;
+  color:rgba(255,255,255,0.2);
+}
+
+/* ─── MODAL ─── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(7,24,46,0.9);
+  z-index:300;display:none;align-items:center;justify-content:center;padding:2rem;
+}
+.modal-bg.open{display:flex;}
+.modal-box{
+  background:var(--white);
+  max-width:460px;width:100%;
+  padding:3rem;position:relative;
+  border-top:3px solid var(--teal);
+  text-align:center;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:none;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:0.9rem;
+  color:var(--muted);
+}
+.modal-icon{
+  font-size:2rem;margin-bottom:1rem;
+  display:block;color:var(--teal);
+}
+.modal-box h2{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;
+  text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;
+}
+.modal-box p{
+  font-family:'Newsreader',serif;
+  font-size:0.95rem;font-style:italic;font-weight:300;
+  color:var(--muted);line-height:1.7;margin-bottom:1.5rem;
+}
+
+/* ─── ANIM ─── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>Est. 2024 · Open Access · Youth-Led</span>
+  <span>Vol. 1, Issue 3 · <a href="#submit">Now accepting submissions →</a></span>
+  <span>Free to publish. Free to read.</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-left">
+    <li><a href="#about">How It Works</a></li>
+    <li><a href="#editorial">Board</a></li>
+    <li><a href="#journal">Journal</a></li>
+  </ul>
+  <a href="#" class="nav-center">
+    YSRJ
+    <small>Youth Science Research Journal</small>
+  </a>
+  <ul class="nav-right">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#submit" class="nav-submit">Submit →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div>
+      <p class="hero-vol">Vol. 1 · Issue 3 · <span>Open Now</span></p>
+      <h1 class="hero-headline">
+        Student<br>
+        Science<br>
+        <span class="line-teal">published.</span>
+      </h1>
+    </div>
+    <div>
+      <p class="hero-dek">A free, open-access research journal where middle and high school scientists publish original work — with real feedback from working professionals.</p>
+      <div class="hero-actions">
+        <a href="#submit" class="btn-ink">Submit Research →</a>
+        <a href="#journal" class="btn-ghost-ink">Browse Journal</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-n">143<span>+</span></div>
+          <div class="hero-stat-l">Papers Published</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-n">60<span>+</span></div>
+          <div class="hero-stat-l">Expert Reviewers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-n">$<span>0</span></div>
+          <div class="hero-stat-l">Cost to Publish</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-top">
+      <p class="latest-label">Featured Paper</p>
+      <div class="featured-paper">
+        <div class="fp-tag">Expert Reviewed · Biology</div>
+        <p class="fp-title">The Effect of Microplastics on Marine Invertebrate Larval Development</p>
+        <p class="fp-byline">Priya Ramachandran · Grade 11 · Reviewed by Dr. S. Kim, Marine Sciences</p>
+      </div>
+    </div>
+    <div class="paper-list">
+      <div class="paper-row">
+        <span class="pr-num">02</span>
+        <div>
+          <p class="pr-field">Public Health</p>
+          <p class="pr-title">Social Media Use and Adolescent Sleep Quality: A Cross-Sectional Study</p>
+        </div>
+        <span class="pr-badge">Under Review</span>
+      </div>
+      <div class="paper-row">
+        <span class="pr-num">03</span>
+        <div>
+          <p class="pr-field">Chemistry</p>
+          <p class="pr-title">Low-Cost Water Filtration Using Agricultural Biochar</p>
+        </div>
+        <span class="pr-badge">Published</span>
+      </div>
+      <div class="paper-row">
+        <span class="pr-num">04</span>
+        <div>
+          <p class="pr-field">Neuroscience</p>
+          <p class="pr-title">Cognitive Load and Multitasking in Adolescent Working Memory</p>
+        </div>
+        <span class="pr-badge">Published</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="about">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">01</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">How It Works</span>
+    </div>
+    <div class="about-split reveal">
+      <div class="about-left">
+        <h2 class="big-heading">From idea<br>to <em>published.</em></h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="si-num">01</div>
+            <div class="si-body"><h4>Submit your research</h4><p>Fill out our guided form with your abstract, methodology, and findings. We accept experiments, literature reviews, and surveys.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="si-num">02</div>
+            <div class="si-body"><h4>Editorial screening</h4><p>Our student board reviews for completeness and scientific integrity within 5–7 days. You'll receive constructive written feedback.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="si-num">03</div>
+            <div class="si-body"><h4>Expert review (optional)</h4><p>Opt in for feedback from a working professional in your exact field. Real mentorship — not just copyediting.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="si-num">04</div>
+            <div class="si-body"><h4>Publication & your DOI</h4><p>Accepted papers publish openly with a citable DOI. Useful for college applications, competitions, and portfolios.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="expert-block">
+          <p class="eb-label">Expert Review Program</p>
+          <p class="eb-heading">"It's mentorship, not just a markup."</p>
+          <p class="eb-body">Volunteer professionals from universities, hospitals, and research institutions provide structured, field-specific feedback. Opt in when you submit — no extra steps.</p>
+          <div class="field-list">
+            <span class="field-pill">Molecular Biology</span>
+            <span class="field-pill">Epidemiology</span>
+            <span class="field-pill">Environmental Sci.</span>
+            <span class="field-pill">Neuroscience</span>
+            <span class="field-pill">Clinical Medicine</span>
+            <span class="field-pill">Biostatistics</span>
+            <span class="field-pill">Ecology</span>
+            <span class="field-pill">Public Health</span>
+            <span class="field-pill">+ more</span>
+          </div>
+        </div>
+        <div class="quote-block">
+          <blockquote>"Getting notes from Dr. Patel didn't just improve my paper — it changed how I think about experimental design entirely. I didn't expect that kind of access as a high schooler."</blockquote>
+          <cite>— Sasha T., Grade 11, Environmental Science</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL BOARD -->
+<section id="editorial">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">02</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">Editorial Board</span>
+    </div>
+    <div class="board-header reveal">
+      <h2 class="big-heading">Run by<br><em>students.</em></h2>
+      <p class="board-desc">Every submission is reviewed by a student editor. Every workshop is organized by a peer. YSRJ is entirely student-led — our board handles editorial review, expert coordination, outreach, and operations.</p>
+    </div>
+    <div class="board-grid reveal">
+      <div class="board-card"><div class="bc-initials">SR</div><p class="bc-role">Editor-in-Chief</p><p class="bc-name">Sofia Ramirez</p><p class="bc-grade">Grade 12 · Houston, TX</p><p class="bc-focus">Environmental chemistry, climate policy</p></div>
+      <div class="board-card"><div class="bc-initials">JK</div><p class="bc-role">Managing Editor</p><p class="bc-name">James Kim</p><p class="bc-grade">Grade 12 · Chicago, IL</p><p class="bc-focus">Cell biology, CRISPR, genetics</p></div>
+      <div class="board-card"><div class="bc-initials">AO</div><p class="bc-role">Science Editor</p><p class="bc-name">Amara Osei</p><p class="bc-grade">Grade 11 · Atlanta, GA</p><p class="bc-focus">Materials science, water filtration</p></div>
+      <div class="board-card"><div class="bc-initials">MW</div><p class="bc-role">Health Editor</p><p class="bc-name">Marcus Webb</p><p class="bc-grade">Grade 11 · Philadelphia, PA</p><p class="bc-focus">Epidemiology, social determinants</p></div>
+      <div class="board-card"><div class="bc-initials">PR</div><p class="bc-role">Copy Editor</p><p class="bc-name">Priya Ramachandran</p><p class="bc-grade">Grade 11 · Seattle, WA</p><p class="bc-focus">Marine biology, conservation</p></div>
+      <div class="board-card"><div class="bc-initials">TN</div><p class="bc-role">Web & Design</p><p class="bc-name">Tyler Nguyen</p><p class="bc-grade">Grade 10 · Austin, TX</p><p class="bc-focus">Bioinformatics, computation</p></div>
+      <div class="board-card"><div class="bc-initials">LH</div><p class="bc-role">Outreach Lead</p><p class="bc-name">Leila Hosseini</p><p class="bc-grade">Grade 12 · Boston, MA</p><p class="bc-focus">Gene editing, STEM equity</p></div>
+      <div class="board-card"><div class="bc-initials">RP</div><p class="bc-role">Workshop Coord.</p><p class="bc-name">Raj Patel</p><p class="bc-grade">Grade 10 · San Jose, CA</p><p class="bc-focus">Electrochemistry, sensors</p></div>
+    </div>
+    <div class="board-cta reveal">
+      <p class="board-cta-text"><strong>Want to join?</strong> We're looking for motivated students who care about peer science.</p>
+      <a href="#" class="btn-ink">Apply to the Board →</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">03</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">Published Research</span>
+    </div>
+    <div class="journal-header reveal">
+      <h2 class="big-heading">The <em>Journal.</em></h2>
+      <a href="#" class="link-arrow">View All Papers →</a>
+    </div>
+    <div class="journal-table reveal">
+      <div class="jt-head">
+        <span>#</span>
+        <span>Title / Author</span>
+        <span>Field</span>
+        <span>Grade</span>
+        <span>Status</span>
+      </div>
+      <div class="jt-row">
+        <span class="jt-idx">01</span>
+        <div class="jt-title-cell"><p class="jt-title">CRISPR-Mediated Gene Silencing in Arabidopsis: A Classroom-Scale Approach</p><p class="jt-author">Leila Hosseini · 2025</p></div>
+        <span class="jt-field">Biology</span>
+        <span class="jt-grade">Grade 12</span>
+        <span class="jt-status jts-verified">✓ Reviewed</span>
+      </div>
+      <div class="jt-row">
+        <span class="jt-idx">02</span>
+        <div class="jt-title-cell"><p class="jt-title">Food Desert Mapping and Obesity Correlations in Urban School Districts</p><p class="jt-author">Jordan Mills & Ava Chen · 2025</p></div>
+        <span class="jt-field">Public Health</span>
+        <span class="jt-grade">Grade 11</span>
+        <span class="jt-status jts-verified">✓ Reviewed</span>
+      </div>
+      <div class="jt-row">
+        <span class="jt-idx">03</span>
+        <div class="jt-title-cell"><p class="jt-title">Electrochemical Detection of Lead Ions Using Modified Carbon Electrodes</p><p class="jt-author">Raj Patel · 2025</p></div>
+        <span class="jt-field">Chemistry</span>
+        <span class="jt-grade">Grade 12</span>
+        <span class="jt-status jts-review">In Review</span>
+      </div>
+      <div class="jt-row">
+        <span class="jt-idx">04</span>
+        <div class="jt-title-cell"><p class="jt-title">Low-Cost Water Filtration Using Agricultural Biochar</p><p class="jt-author">Amara Osei & Tyler Nguyen · 2025</p></div>
+        <span class="jt-field">Chemistry</span>
+        <span class="jt-grade">Grade 12</span>
+        <span class="jt-status jts-verified">✓ Reviewed</span>
+      </div>
+      <div class="jt-row">
+        <span class="jt-idx">05</span>
+        <div class="jt-title-cell"><p class="jt-title">Cognitive Load and Multitasking in Adolescent Working Memory</p><p class="jt-author">Sofia Ramirez · 2024</p></div>
+        <span class="jt-field">Neuroscience</span>
+        <span class="jt-grade">Grade 11</span>
+        <span class="jt-status jts-verified">✓ Reviewed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">04</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">Lab Gallery</span>
+    </div>
+    <h2 class="big-heading reveal">Science <em>in progress.</em></h2>
+    <p class="gallery-subhead reveal">Share what your research actually looks like — lab benches, field sites, whiteboards full of data. Hover each photo to see who's behind it.</p>
+
+    <div class="gallery-grid reveal">
+      <div class="gi">
+        <div class="gi-bg gb1"></div>
+        <span class="gi-icon">🧪</span>
+        <span class="gi-tag">Water Quality</span>
+        <div class="gi-overlay">
+          <p class="gio-name">Priya R. — Water Testing</p>
+          <p class="gio-desc">Testing filtered samples for heavy metal content using atomic spectroscopy</p>
+          <div class="gio-meta"><span>♥ 42</span><span>💬 8 comments</span></div>
+        </div>
+      </div>
+      <div class="gi">
+        <div class="gi-bg gb2"></div>
+        <span class="gi-icon">🔬</span>
+        <span class="gi-tag">Cell Biology</span>
+        <div class="gi-overlay">
+          <p class="gio-name">Marcus W. — Confocal Microscopy</p>
+          <p class="gio-desc">Imaging slide samples for the sleep study morphology section</p>
+          <div class="gio-meta"><span>♥ 61</span><span>💬 14 comments</span></div>
+        </div>
+      </div>
+      <div class="gi">
+        <div class="gi-bg gb3"></div>
+        <span class="gi-icon">🧬</span>
+        <span class="gi-tag">Gene Expression</span>
+        <div class="gi-overlay">
+          <p class="gio-name">Leila H. — PCR Prep</p>
+          <p class="gio-desc">Setting up samples for Arabidopsis gene expression analysis</p>
+          <div class="gio-meta"><span>♥ 88</span><span>💬 22 comments</span></div>
+        </div>
+      </div>
+      <div class="gi">
+        <div class="gi-bg gb4"></div>
+        <span class="gi-icon">🌱</span>
+        <span class="gi-tag">Field Work</span>
+        <div class="gi-overlay">
+          <p class="gio-name">Amara O. — Soil Collection</p>
+          <p class="gio-desc">Collecting soil samples for agricultural biochar filtration experiment</p>
+          <div class="gio-meta"><span>♥ 29</span><span>💬 4 comments</span></div>
+        </div>
+      </div>
+      <div class="gi">
+        <div class="gi-bg gb5"></div>
+        <span class="gi-icon">⚗️</span>
+        <span class="gi-tag">Electrochemistry</span>
+        <div class="gi-overlay">
+          <p class="gio-name">Raj P. — Electrode Calibration</p>
+          <p class="gio-desc">Testing modified carbon sensor sensitivity at varying lead concentrations</p>
+          <div class="gio-meta"><span>♥ 53</span><span>💬 7 comments</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-upload reveal">
+      <p>+ Upload your research photo →</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">05</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">Submissions</span>
+    </div>
+    <div class="submit-grid reveal">
+      <div class="guidelines-panel">
+        <p class="gp-title">Submission Guidelines</p>
+        <div class="gl-item"><span class="gl-n">01</span><span class="gl-t">Original, unpublished work by students currently enrolled in grades 6–12.</span></div>
+        <div class="gl-item"><span class="gl-n">02</span><span class="gl-t">Must include a clear question or hypothesis, methodology, results, and discussion.</span></div>
+        <div class="gl-item"><span class="gl-n">03</span><span class="gl-t">1,500–5,000 words, formatted in APA or MLA citation style.</span></div>
+        <div class="gl-item"><span class="gl-n">04</span><span class="gl-t">All data, figures, and images must be original or properly credited.</span></div>
+        <div class="gl-item"><span class="gl-n">05</span><span class="gl-t">Human subjects research requires written consent documentation.</span></div>
+        <div class="gl-item"><span class="gl-n">06</span><span class="gl-t">Co-authored papers (up to 4 students) are welcome.</span></div>
+        <div class="gl-item"><span class="gl-n">07</span><span class="gl-t">Editorial review: 14 days. Expert review (opt-in): up to 30 days.</span></div>
+        <div class="gl-item"><span class="gl-n">08</span><span class="gl-t">Submission, review, and publication are always completely free.</span></div>
+      </div>
+      <div class="form-wrap">
+        <div class="form-header">
+          <p class="form-title">Submit Your Research</p>
+          <p class="form-sub">We'll be in touch within 5 business days. Fields marked * are required.</p>
+        </div>
+        <form id="submitForm" onsubmit="handleSubmit(event)">
+          <div class="fg-row">
+            <div class="fg"><label>First Name <span class="req">*</span></label><input type="text" placeholder="Maya" required></div>
+            <div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" placeholder="Rodriguez" required></div>
+          </div>
+          <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" placeholder="your@email.com" required></div>
+          <div class="fg-row">
+            <div class="fg"><label>School / Institution</label><input type="text" placeholder="Lincoln High School"></div>
+            <div class="fg"><label>Grade Level <span class="req">*</span></label>
+              <select required><option value="">Select...</option><option>6th Grade</option><option>7th Grade</option><option>8th Grade</option><option>9th Grade</option><option>10th Grade</option><option>11th Grade</option><option>12th Grade</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>Research Title <span class="req">*</span></label><input type="text" placeholder="The Effect of..." required></div>
+          <div class="fg"><label>Subject Area <span class="req">*</span></label>
+            <select required><option value="">Select a field...</option><option>Biology / Life Sciences</option><option>Chemistry</option><option>Physics</option><option>Environmental Science</option><option>Public Health</option><option>Neuroscience / Psychology</option><option>Computer Science / AI</option><option>Epidemiology</option><option>Earth Science</option><option>Other</option></select>
+          </div>
+          <div class="fg"><label>Abstract <span class="req">*</span></label><textarea placeholder="150–300 words: your research question, methods, findings, and why it matters..." required></textarea></div>
+          <div class="fg"><label>How will you share your paper?</label>
+            <select><option>Google Drive / Dropbox link</option><option>Email attachment (sent separately)</option></select>
+          </div>
+          <div class="fg"><label>Document Link</label><input type="text" placeholder="https://drive.google.com/..."></div>
+          <div class="fg">
+            <label style="margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.1em;font-size:0.62rem;">Additional Options</label>
+            <div class="cb-group">
+              <label class="cb-item"><input type="checkbox"> Request Expert Review from a professional in my field</label>
+              <label class="cb-item"><input type="checkbox"> This paper has co-authors (listed within the document)</label>
+              <label class="cb-item"><input type="checkbox"> Human subjects involved — consent documentation included</label>
+              <label class="cb-item"><input type="checkbox"> I agree to YSRJ's academic integrity and open-access policy</label>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Submit for Review →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section id="workshops">
+  <div class="max-w" style="max-width:1200px;margin:0 auto;">
+    <div class="section-rule reveal">
+      <span class="sr-num">06</span>
+      <div class="sr-line"></div>
+      <span class="sr-title">Workshops & Events</span>
+    </div>
+    <div class="ws-header reveal">
+      <h2 class="big-heading">Learn to<br><em>do science right.</em></h2>
+      <p class="ws-subdesc">Free workshops on research methodology, writing, statistics, and science careers — run by students and professionals. All online. All free.</p>
+    </div>
+
+    <div class="ws-featured-card reveal">
+      <div class="wfc-date">
+        <div class="wfc-month">Jun</div>
+        <div class="wfc-day">7</div>
+        <div class="wfc-year">2025</div>
+      </div>
+      <div class="wfc-body">
+        <p class="wfc-flag">Featured Event</p>
+        <h3 class="wfc-title">Summer Research Intensive: From Idea to Publication</h3>
+        <p class="wfc-desc">A full-day virtual workshop covering every stage of the research process — forming your question, designing your study, running statistics, and writing a publishable paper. Ends with live Q&A with YSRJ editors and expert reviewers.</p>
+        <div class="wfc-meta">
+          <span class="wfc-meta-i">9:00 AM – 4:00 PM EST</span>
+          <span class="wfc-meta-i">All Grades</span>
+          <span class="wfc-meta-i">Free · Online</span>
+          <span class="wfc-meta-i">80 spots</span>
+        </div>
+        <a href="#" class="btn-ink">Register Free →</a>
+      </div>
+    </div>
+
+    <div class="ws-grid reveal">
+      <div class="ws-card">
+        <div class="wsc-date"><div class="wsc-month">May</div><div class="wsc-day">22</div><div class="wsc-year">2025</div></div>
+        <div class="wsc-body"><p class="wsc-tag">Writing</p><h3 class="wsc-title">How to Write a Research Paper That Gets Published</h3><p class="wsc-desc">Structure, abstract writing, citations, and how to avoid the mistakes that get papers rejected.</p><p class="wsc-meta">4:00–5:30 PM EST · Grades 8–12 · Zoom</p><a href="#" class="ws-reg">Register →</a></div>
+      </div>
+      <div class="ws-card">
+        <div class="wsc-date"><div class="wsc-month">May</div><div class="wsc-day">29</div><div class="wsc-year">2025</div></div>
+        <div class="wsc-body"><p class="wsc-tag">Statistics</p><h3 class="wsc-title">Intro to Statistical Analysis for Student Researchers</h3><p class="wsc-desc">t-tests, p-values, and correlation — explained from scratch. No prior stats background needed.</p><p class="wsc-meta">5:00–6:30 PM EST · Grades 9–12 · Zoom</p><a href="#" class="ws-reg">Register →</a></div>
+      </div>
+      <div class="ws-card">
+        <div class="wsc-date"><div class="wsc-month">Jun</div><div class="wsc-day">14</div><div class="wsc-year">2025</div></div>
+        <div class="wsc-body"><p class="wsc-tag">Research Design</p><h3 class="wsc-title">Experiments You Can Actually Run at Home or School</h3><p class="wsc-desc">Practical guidance for designing reproducible, testable studies with limited resources.</p><p class="wsc-meta">3:30–5:00 PM EST · All Grades · Zoom</p><a href="#" class="ws-reg">Register →</a></div>
+      </div>
+      <div class="ws-card">
+        <div class="wsc-date"><div class="wsc-month">Jun</div><div class="wsc-day">21</div><div class="wsc-year">2025</div></div>
+        <div class="wsc-body"><p class="wsc-tag">Careers</p><h3 class="wsc-title">Science Careers Panel: From High School to Research</h3><p class="wsc-desc">Med students, undergrad researchers, and early-career scientists share their paths and advice.</p><p class="wsc-meta">6:00–7:30 PM EST · Grades 8–12 · Zoom</p><a href="#" class="ws-reg">Register →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-masthead">
+    <div class="fm-left">
+      <p class="fm-wordmark">YSRJ<span>.</span></p>
+      <p class="fm-tagline">Youth Science Research Journal — Est. 2024</p>
+      <p style="font-family:'Newsreader',serif;font-size:0.88rem;font-style:italic;font-weight:300;color:rgba(255,255,255,0.3);line-height:1.7;max-width:300px;">A free, youth-led open-access journal amplifying student scientists in health and science.</p>
+    </div>
+    <div class="fm-right">
+      <div>
+        <p class="fc-label">Navigate</p>
+        <ul class="fc-links">
+          <li><a href="#about">How It Works</a></li>
+          <li><a href="#editorial">Editorial Board</a></li>
+          <li><a href="#journal">Browse Journal</a></li>
+          <li><a href="#gallery">Lab Gallery</a></li>
+          <li><a href="#submit">Submit Research</a></li>
+          <li><a href="#workshops">Workshops</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fc-label">Resources</p>
+        <ul class="fc-links">
+          <li><a href="#">Submission Guidelines</a></li>
+          <li><a href="#">Expert Review Program</a></li>
+          <li><a href="#">Writing Resources</a></li>
+          <li><a href="#">For Educators</a></li>
+          <li><a href="#">Join the Board</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Youth Science Research Journal. All rights reserved.</span>
+    <span>Made by students, for students.</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕ close</button>
+    <span class="modal-icon">→</span>
+    <h2>Submitted.</h2>
+    <p>Your research is in our queue. Our editorial board will review it and get back to you within 5–7 business days.</p>
+    <a href="#journal" class="btn-ink" onclick="closeModal()" style="display:inline-block">Browse the Journal →</a>
+  </div>
+</div>
+
+<script>
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function handleSubmit(e){e.preventDefault();document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
